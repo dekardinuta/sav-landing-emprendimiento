@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAV Tech | Carlos Agrotech Developer - Sistema de Gestión Ganadera</title>
+    <meta name="description" content="Sistema Agroindustrial Valparaíso - Desarrollo de software especializado para gestión ganadera y trazabilidad agropecuaria en Venezuela">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --primary-green: #1a472a;
+            --accent-green: #2d6a4f;
+            --light-green: #52b788;
+            --cream: #f8f9f2;
+            --earth: #bc6c25;
+            --dark: #1b1b1b;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--cream);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-green) 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "🐄";
+            position: absolute;
+            right: -50px;
+            top: -50px;
+            font-size: 300px;
+            opacity: 0.05;
+            transform: rotate(-15deg);
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+        
+        .formula {
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .formula span {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            padding: 1.2rem 0;
+            overflow-x: auto;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        
+        nav a:hover {
+            color: var(--accent-green);
+        }
+        
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--earth);
+            border-radius: 2px;
+        }
+        
+        /* Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        .card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #e9f5db 0%, #d8f3dc 100%);
+            border-left: 5px solid var(--accent-green);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .highlight-box h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Project Section */
+        .project-hero {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 2px solid var(--light-green);
+        }
+        
+        .version-badge {
+            display: inline-block;
+            background: var(--earth);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .lock-notice {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff3cd;
+            color: #856404;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        
+        /* Tech Stack */
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+        
+        .tech-tag {
+            background: var(--primary-green);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .tech-tag:hover {
+            transform: scale(1.05);
+        }
+        
+        .tech-tag.secondary {
+            background: var(--light-green);
+            color: var(--primary-green);
+        }
+        
+        /* KPIs */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .kpi-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 4px solid var(--accent-green);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+        }
+        
+        .kpi-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .kpi-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .kpi-value {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Challenges */
+        .challenge-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .challenge-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        
+        .challenge-list li::before {
+            content: "✓";
+            background: var(--light-green);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .challenge-list strong {
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        
+        /* Contact */
+        .contact-section {
+            background: var(--primary-green);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+        }
+        
+        .contact-section .section-title {
+            color: white;
+        }
+        
+        .contact-section .section-title::after {
+            background: var(--earth);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-item-icon {
+            font-size: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--earth);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .btn:hover {
+            background: #a05a1f;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border-color: white;
+            margin-left: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .formula { font-size: 0.9rem; padding: 0.8rem 1.2rem; }
+            .project-hero { padding: 2rem 1.5rem; }
+            .contact-grid { grid-template-columns: 1fr; text-align: center; }
+            .btn-outline { margin-left: 0; margin-top: 1rem; }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <span class="badge">🚀 Emprendimiento Tecnológico Aprobado</span>
+            <h1>SAV Tech</h1>
+            <p class="subtitle">Sistema Agroindustrial Valparaíso - Desarrollo de Software Ganadero</p>
+            <div class="formula">
+                GANADERÍA <span>+</span> CÓDIGO <span>=</span> EFICIENCIA
+            </div>
+            <p style="margin-top: 1.5rem; opacity: 0.9; font-size: 1.1rem;">
+                👨‍💻 Carlos | Agrotech Developer & Cattle Management Systems
+            </p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#proyecto">Sistema V4.0.0</a></li>
+                <li><a href="#tecnologias">Stack Tecnológico</a></li>
+                <li><a href="#kpis">Automatización</a></li>
+                <li><a href="#diferenciacion">Diferenciación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="perfil" class="animate">
+            <h2 class="section-title">Perfil Profesional</h2>
+            <div class="highlight-box">
+                <h3>🎯 Especialista en Agrotech</h3>
+                <p>Desarrollador especializado en el sector agropecuario venezolano, enfocado en la <strong>digitalización de procesos críticos</strong>. Mi trabajo elimina la discrecionalidad del error humano mediante sistemas de captura de datos robustos, garantizando trazabilidad total para entes reguladores <strong>INSAI/SUNAGRO</strong>.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🛠️</div>
+                    <h3>Automatización Avanzada</h3>
+                    <p>Google Apps Script, integración de APIs y normalización de bases de datos relacionales para operaciones rurales.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🐄</div>
+                    <h3>Expertise Ganadero</h3>
+                    <p>Gestión de rebaños lecheros (Jersey/Holstein), índices de conversión alimenticia y finanzas rurales.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🇻🇪</div>
+                    <h3>Impacto Nacional</h3>
+                    <p>Soluciones diseñadas específicamente para la realidad operativa de fincas venezolanas y regulaciones locales.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyecto" class="animate">
+            <h2 class="section-title">Proyecto Destacado</h2>
+            <div class="project-hero">
+                <span class="version-badge">🔒 V4.0.0 PRODUCCIÓN</span>
+                <h3 style="font-size: 1.8rem; color: var(--primary-green); margin-bottom: 1rem;">Sistema Valparaíso</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    Sistema de gestión integral para <strong>control de inventario y trazabilidad genética</strong> de ganado lechero. 
+                    Plataforma robusta desarrollada para optimizar la toma de decisiones en tiempo real en fincas tropicales.
+                </p>
+                
+                <div class="lock-notice">
+                    <span>🔐</span>
+                    <span>Repositorio privado por confidencialidad de datos comerciales. Disponible para demostración técnica ante entes reguladores.</span>
+                </div>
+
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem; color: var(--primary-green);">🛡️ Desafíos Técnicos Resueltos:</h4>
+                <ul class="challenge-list">
+                    <li>
+                        <div>
+                            <strong>Integridad de Datos:</strong>
+                            Implementación de LockService para gestionar concurrencia masiva, evitando duplicidad de IDs en registros de nacimientos simultáneos.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Validación Multiformato:</strong>
+                            Algoritmo de limpieza de fechas (Regex + Date objects) que normaliza ingresos manuales erráticos a estándares ISO.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Control de Fragmentación:</strong>
+                            Lógica de detección de "Watermark" para diferenciar entre filas futuras y omisiones accidentales, manteniendo contigüidad legal del libro de registros.
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <strong>Optimización de Latencia:</strong>
+                            Procesamiento por lotes (Batch Processing) mediante setValues() y getValues(), reduciendo tiempo de ejecución en un 80%.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tecnologias" class="animate">
+            <h2 class="section-title">Stack Tecnológico</h2>
+            <p style="margin-bottom: 1rem; color: var(--gray);">Tecnologías de vanguardia aplicadas al sector rural:</p>
+            
+            <div class="tech-grid">
+                <span class="tech-tag">JavaScript ES6+</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Google Apps Script</span>
+                <span class="tech-tag secondary">Google Cloud Platform</span>
+                <span class="tech-tag secondary">clasp</span>
+                <span class="tech-tag">Git</span>
+                <span class="tech-tag">SSH Ed25519</span>
+                <span class="tech-tag secondary">Google Sheets API</span>
+                <span class="tech-tag">SQL Concepts</span>
+                <span class="tech-tag secondary">JSON</span>
+                <span class="tech-tag">HTML5/CSS3</span>
+                <span class="tech-tag secondary">VS Code</span>
+            </div>
+        </section>
+
+        <section id="kpis" class="animate">
+            <h2 class="section-title">KPIs que Automatizo</h2>
+            <p style="margin-bottom: 1.5rem;">Indicadores clave de rendimiento transformados en datos accionables:</p>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">📈</div>
+                    <div class="kpi-label">Producción</div>
+                    <div class="kpi-value">Litros por vaca/año</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">📉</div>
+                    <div class="kpi-label">Sanidad</div>
+                    <div class="kpi-value">Mortalidad de terneros</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">💰</div>
+                    <div class="kpi-label">Rentabilidad</div>
+                    <div class="kpi-value">Costo por litro</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon">🧬</div>
+                    <div class="kpi-label">Genética</div>
+                    <div class="kpi-value">Trazabilidad total</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="diferenciacion" class="animate">
+            <h2 class="section-title">Diferenciación Empresarial</h2>
+            <div class="highlight-box" style="background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%); border-left-color: var(--earth);">
+                <h3>⚠️ Clarificación Importante para Entes Evaluadores</h3>
+                <p style="margin-top: 0.5rem;">
+                    Este emprendimiento se desarrolla bajo el rubro de <strong>ACTIVIDADES DE PROGRAMACIÓN INFORMÁTICA (CNAE 62.01)</strong>, 
+                    diferenciándose claramente de proyectos agroindustrias productivos tradicionales.
+                </p>
+                <p style="margin-top: 1rem;">
+                    <strong>Modelo de negocio:</strong> Desarrollo y licenciamiento de software de gestión para múltiples fincas y agroindustrias. 
+                    No se dedica a la producción primaria ni transformación de alimentos, sino a la <strong>infraestructura digital</strong> 
+                    que permite la eficiencia de estos sectores.
+                </p>
+            </div>
+            
+            <div class="grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <h3>🏭 Rubro Económico</h3>
+                    <p>Desarrollo de software y consultoría tecnológica. Venta de licencias SaaS y desarrollos a medida.</p>
+                </div>
+                <div class="card">
+                    <h3>🎯 Mercado Objetivo</h3>
+                    <p>Fincas lecheras, cooperativas ganaderas y agroindustrias que requieren cumplimiento normativo INSAI/SUNAGRO.</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 Sinergia Estratégica</h3>
+                    <p>Colaboración técnica con proyectos agroindustriales productivos (como clientes piloto) sin solapamiento de actividades.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact-section animate">
+            <h2 class="section-title">Conectemos</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95;">
+                Consultoría técnica y desarrollo de sistemas a medida para fincas
+            </p>
+            
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="contact-item-icon">📍</span>
+                    <div>
+                        <strong>Ubicación</strong><br>
+                        Venezuela 🇻🇪
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-item-icon">✉️</span>
+                    <div>
+                        <strong>Email</strong><br>
+                        carlos@sav-tech.dev
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-item-icon">💼</span>
+                    <div>
+                        <strong>Disponibilidad</strong><br>
+                        Proyectos a medida
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#" class="btn">📩 Solicitar Portafolio de Inversión (PDF)</a>
+            <a href="https://github.com/tuusuario" class="btn btn-outline" target="_blank">Ver GitHub</a>
+            
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8;">
+                * El sistema enviará el documento de forma automática a tu correo electrónico
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-brand">🐄 SAV Tech</div>
+        <p>Codificando el futuro de la ganadería tropical</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">
+            Sistema Agroindustrial Valparaíso © 2025 | Desarrollado por Carlos Agrotech Developer
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.6;">
+            Proyecto presentado ante entes de fomento emprendedor venezolano
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animación al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
